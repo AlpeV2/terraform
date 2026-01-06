@@ -1,3 +1,3 @@
-data "openstack_compute_flavor_v2" "small" {
-  name = "m1.small"
+data "openstack_networking_secgroup_v2" "secgroup" {
+  name = "srs-nfs-access"
 }
