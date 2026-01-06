@@ -1,0 +1,10 @@
+---
+variables:
+  VAULT_ADDR: https://vault-dc.info.univ-lyon1.fr
+
+include:
+  - component: $CI_SERVER_FQDN/romain.chanu/mirroir-opentofu/full-pipeline@3.16.0
+default:
+  id_tokens:
+    VAULT_ID_TOKEN:
+      aud: https://vault-dc.info.univ-lyon1.fr
