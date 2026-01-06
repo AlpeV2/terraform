@@ -12,8 +12,8 @@ default:
     - export VAULT_ADDR=https://vault-dc.info.univ-lyon1.fr
     - export VAULT_TOKEN="$(vault write -field=token auth/jwt/login role=dc-2025 jwt=$VAULT_ID_TOKEN)"
 
-    - export OS_APPLICATION_CREDENTIAL_ID=$(vault kv get -field=key kv/dc-pamplemousse/dc-terraform)
-    - export OS_APPLICATION_CREDENTIAL_SECRET=$(vault kv get -field=key kv/dc-pamplemousse/dc-terraform)
+    - export OS_APPLICATION_CREDENTIAL_ID=$(vault kv get -field=Key kv/dc-pamplemousse/dc-terraform)
+    - export OS_APPLICATION_CREDENTIAL_SECRET=$(vault kv get -field=Key kv/dc-pamplemousse/dc-terraform)
     - echo test
 
   id_tokens:
