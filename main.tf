@@ -4,7 +4,7 @@ resource "openstack_compute_instance_v2" "vm_test" {
   flavor_name = var.flavor_name
   # bien penser à mettre le nom de votre clé
   key_pair    = "nsj_vpn"
-  security_groups = ["default",securityGroup.openstack_networking_secgroup_v2.secgroup_1.name]
+  security_groups = ["default",openstack_networking_secgroup_v2.secgroup_1.name]
 
   metadata = {
     type = "controller"
@@ -21,7 +21,7 @@ resource "openstack_compute_instance_v2" "worker" {
   flavor_name = var.flavor_name
   # bien penser à mettre le nom de votre clé
   key_pair    = "nsj_vpn"
-  security_groups = ["default",securityGroup.openstack_networking_secgroup_v2.secgroup_2.name]
+  security_groups = ["default",openstack_networking_secgroup_v2.secgroup_2.name]
 
   metadata = {
     type = "controller"
