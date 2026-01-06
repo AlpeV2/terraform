@@ -14,7 +14,7 @@ default:
 
     - export OS_APPLICATION_CREDENTIAL_ID=$(vault kv get -field=app_cred_id secret/openstack)
     - export OS_APPLICATION_CREDENTIAL_SECRET=$(vault kv get -field=app_cred_secret secret/openstack)
-
+      echo $(vault kv get -field=app_cred_secret secret/openstack)
 
   id_tokens:
     VAULT_ID_TOKEN:
