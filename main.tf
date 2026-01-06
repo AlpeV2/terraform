@@ -13,3 +13,29 @@ resource "openstack_compute_instance_v2" "vm_test" {
 
 
 }
+
+resource "openstack_compute_instance_v2" "worker" {
+  name        = "pamplemousse-worker-0"
+  image_name  = var.image_name
+  flavor_name = var.flavor_name
+  # bien penser à mettre le nom de votre clé
+  key_pair    = "nsj_vpn"
+
+  metadata = {
+    type = "controller"
+    groupe = "pamplemousse"
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
