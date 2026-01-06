@@ -33,7 +33,11 @@ resource "openstack_compute_volume_attach_v2" "vol2" {
 
 
 resource "openstack_compute_instance_v2" "worker" {
-  name        = "pamplemousse-worker-0"
+  
+  count       = 2
+  
+  
+  name        = "pamplemousse-worker-${count.index}"
   image_name  = var.image_name
   flavor_name = var.flavor_name
   # bien penser à mettre le nom de votre clé
